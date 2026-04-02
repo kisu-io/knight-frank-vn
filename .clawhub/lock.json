@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "skills": {
+    "humanizer": {
+      "version": "1.0.0",
+      "installedAt": 1775122321778
+    },
+    "prompt-engineering-expert": {
+      "version": "1.0.0",
+      "installedAt": 1775122321926
+    },
+    "skill-vetter": {
+      "version": "1.0.0",
+      "installedAt": 1775122322872
+    },
+    "marketing-skills": {
+      "version": "0.1.2",
+      "installedAt": 1775122323487
+    }
+  }
+}
