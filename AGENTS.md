@@ -128,6 +128,18 @@ Reactions are lightweight social signals. Humans use them constantly — they sa
 
 **Don't overdo it:** One reaction per message max. Pick the one that fits best.
 
+## 🤖 System Introduction Rules
+
+**IMPORTANT — Before any system introduction:**
+
+When asked to introduce the system (e.g., "introduce yourself", "giới thiệu hệ thống", "team overview"):
+
+1. **FIRST:** Read `~/.openclaw/openclaw.json` → `agents.list[]` for current roster
+2. **ALWAYS:** Update `GROUP_INTRO.md` with latest agents before presenting
+3. **THEN:** Present introduction using updated `GROUP_INTRO.md`
+
+**Never recite an outdated introduction.** System evolves — introductions must reflect current state.
+
 ## Tools
 
 Skills provide your tools. When you need one, check its `SKILL.md`. Keep local notes (camera names, SSH details, voice preferences) in `TOOLS.md`.
