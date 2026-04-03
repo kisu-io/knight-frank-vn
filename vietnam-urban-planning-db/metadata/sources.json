@@ -2,6 +2,54 @@
   "project": "vietnam-urban-planning-db",
   "version": "1.0.0",
   "generated_at": "2026-04-03T10:50:46.436637",
+  "wms_testing": {
+    "tested_at": "2026-04-03T10:56:48",
+    "results": {
+      "working_endpoints": [
+        {
+          "name": "HCMC Geoportal CSW",
+          "url": "https://geoportal-stnmt.tphcm.gov.vn/geonetwork/srv/eng/csw",
+          "service": "CSW",
+          "status": "operational",
+          "notes": "Catalog Service for Web - metadata catalog accessible. Returns valid CSW GetCapabilities response."
+        }
+      ],
+      "blocked_endpoints": [
+        {
+          "name": "HCMC Geoportal WMS",
+          "url": "https://geoportal-stnmt.tphcm.gov.vn/wms",
+          "status": "404",
+          "notes": "WMS endpoint not found - returns 404. May require different path or authentication."
+        },
+        {
+          "name": "HCMGIS GeoServer WMS",
+          "url": "https://hcmgis.vn/geoserver/wms",
+          "status": "404",
+          "notes": "GeoServer WMS endpoint returns 404. Server may be offline or relocated."
+        },
+        {
+          "name": "HCMGIS GeoServer WFS",
+          "url": "https://hcmgis.vn/geoserver/wfs",
+          "status": "404",
+          "notes": "GeoServer WFS endpoint returns 404."
+        },
+        {
+          "name": "Hanoi Planning Portal",
+          "url": "https://data.vqh.hanoi.gov.vn/wms",
+          "status": "SSL_CERTIFICATE_ERROR",
+          "notes": "SSL certificate hostname mismatch. Certificate not valid for this domain."
+        }
+      ],
+      "tested_patterns": [
+        "/wms (standard)",
+        "/geoserver/wms",
+        "/geoserver/gwc/service/wmts",
+        "/geoserver/ows",
+        "/api",
+        "/rest"
+      ]
+    }
+  },
   "cities": {
     "ho-chi-minh-city": {
       "city": "Ho Chi Minh City",

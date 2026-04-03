@@ -16,6 +16,18 @@
     "marketing-skills": {
       "version": "0.1.2",
       "installedAt": 1775122323487
+    },
+    "vietnamese": {
+      "version": "1.0.0",
+      "installedAt": 1775140937676
+    },
+    "agent-team-orchestration": {
+      "version": "1.0.0",
+      "installedAt": 1775196063359
+    },
+    "sw-agent-team-orch": {
+      "version": "1.0.0",
+      "installedAt": 1775196121456
     }
   }
 }

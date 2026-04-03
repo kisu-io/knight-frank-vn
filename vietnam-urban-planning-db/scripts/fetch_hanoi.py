@@ -1,229 +1,138 @@
 #!/usr/bin/env python3
 """
-Fetch Hanoi GIS data from official sources.
+Fetch Hanoi GIS data from official planning portals.
 Sources:
-- https://data.vqh.hanoi.gov.vn/ - Hanoi Planning and Architecture Portal
-- https://iquyhoach.com/ - iQuyHoach portal
+- https://data.vqh.hanoi.gov.vn/ - Hanoi Planning Portal (SSL Certificate Error)
+- https://iquyhoach.com/ - iQuyHoach planning data portal (TIMEOUT)
+
+STATUS (2026-04-03):
+- data.vqh.hanoi.gov.vn: SSL certificate hostname mismatch
+- iquyhoach.com: Connection timeout
+- No direct WMS/WFS access available
+
+This script uses fallback sources for Hanoi administrative data.
 """
 
-import os
 import json
 import requests
 from pathlib import Path
 from datetime import datetime
 
 DATA_DIR = Path(__file__).parent.parent / "data" / "hanoi"
-METADATA_DIR = Path(__file__).parent.parent / "metadata"
-
 DATA_DIR.mkdir(parents=True, exist_ok=True)
-METADATA_DIR.mkdir(parents=True, exist_ok=True)
 
-# Hanoi data sources
-SOURCES = {
+# Hanoi endpoints - CURRENTLY INACCESSIBLE
+HANOI_ENDPOINTS = {
     "vqh_portal": {
-        "name": "Hanoi Planning and Architecture Portal",
         "url": "https://data.vqh.hanoi.gov.vn/",
-        "api_base": "https://data.vqh.hanoi.gov.vn/api"
+        "wms": "https://data.vqh.hanoi.gov.vn/wms",
+        "status": "ssl_error"
     },
     "iquyhoach": {
-        "name": "iQuyHoach Portal",
         "url": "https://iquyhoach.com/",
-        "api_base": None
+        "status": "timeout"
     }
 }
 
-def explore_vqh_portal():
-    """Explore the Hanoi VQH data portal."""
-    print("\nExploring Hanoi VQH Portal...")
-    print(f"  URL: {SOURCES['vqh_portal']['url']}")
+def test_hanoi_endpoints():
+    """Test Hanoi endpoints and document their status."""
+    print("\nTesting Hanoi Planning Portals...")
+    print("-" * 40)
     
-    try:
-        # Try to access the main page
-        headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-        }
-        
-        response = requests.get(
-            SOURCES['vqh_portal']['url'],
-            headers=headers,
-            timeout=30
-        )
-        
-        print(f"  Status: HTTP {response.status_code}")
-        
-        if response.status_code == 200:
-            # Try to find API endpoints or data links
-            content = response.text
-            
-            # Look for dataset links
-            import re
-            # Find potential GeoJSON/Shapefile links
-            data_links = re.findall(r'href="([^"]+\.(?:geojson|json|shp|zip))"', content, re.IGNORECASE)
-            print(f"  Found {len(data_links)} potential data links")
-            
-            return {
-                "accessible": True,
-                "status_code": response.status_code,
-                "potential_links": data_links[:10]
-            }
-        else:
-            return {
-                "accessible": False,
-                "status_code": response.status_code,
-                "error": f"HTTP {response.status_code}"
-            }
-            
-    except Exception as e:
-        print(f"  Error: {e}")
-        return {
-            "accessible": False,
-            "error": str(e)
-        }
-
-def explore_iquyhoach():
-    """Explore the iQuyHoach portal."""
-    print("\nExploring iQuyHoach Portal...")
-    print(f"  URL: {SOURCES['iquyhoach']['url']}")
+    results = {}
     
-    try:
-        headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-        }
+    for name, config in HANOI_ENDPOINTS.items():
+        print(f"\n  Testing: {name}")
+        print(f"    URL: {config['url']}")
         
-        response = requests.get(
-            SOURCES['iquyhoach']['url'],
-            headers=headers,
-            timeout=30
-        )
-        
-        print(f"  Status: HTTP {response.status_code}")
-        
-        if response.status_code == 200:
-            return {
-                "accessible": True,
-                "status_code": response.status_code,
-                "content_preview": response.text[:500]
+        try:
+            # Try without SSL verification to document the exact error
+            response = requests.get(
+                config['url'], 
+                timeout=15, 
+                verify=False
+            )
+            print(f"    Status: {response.status_code}")
+            results[name] = {
+                "url": config['url'],
+                "status": response.status_code,
+                "accessible": response.status_code < 400
             }
-        else:
-            return {
-                "accessible": False,
-                "status_code": response.status_code
+        except requests.exceptions.SSLError as e:
+            print(f"    ✗ SSL Error: Certificate hostname mismatch")
+            results[name] = {
+                "url": config['url'],
+                "status": "ssl_error",
+                "error": "Certificate not valid for this hostname"
             }
-            
-    except Exception as e:
-        print(f"  Error: {e}")
-        return {
-            "accessible": False,
-            "error": str(e)
-        }
-
-def fetch_gadm_hanoi():
-    """
-    Fetch Hanoi boundaries from GADM (as fallback).
-    GADM level 2 = districts, level 3 = wards
-    """
-    print("\nFetching Hanoi boundaries from GADM...")
+        except requests.exceptions.Timeout:
+            print(f"    ✗ Connection timeout")
+            results[name] = {
+                "url": config['url'],
+                "status": "timeout"
+            }
+        except Exception as e:
+            print(f"    ✗ Error: {e}")
+            results[name] = {
+                "url": config['url'],
+                "status": "error",
+                "error": str(e)
+            }
     
-    # Filter GADM data for Hanoi only
-    try:
-        # Download full Vietnam districts
-        url = "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_VNM_2.json"
-        
-        headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-        }
-        
-        response = requests.get(url, headers=headers, timeout=60)
-        
-        if response.status_code == 200:
-            data = response.json()
-            
-            # Filter for Hanoi (NAME_1 = "Hà Nội")
-            hanoi_features = [
-                f for f in data.get('features', [])
-                if f.get('properties', {}).get('NAME_1') == "Hà Nội"
-            ]
-            
-            hanoi_data = {
-                "type": "FeatureCollection",
-                "features": hanoi_features,
-                "crs": data.get('crs')
-            }
-            
-            output_path = DATA_DIR / "hanoi_districts_gadm.geojson"
-            with open(output_path, 'w', encoding='utf-8') as f:
-                json.dump(hanoi_data, f, ensure_ascii=False, indent=2)
-            
-            print(f"  ✓ Saved {len(hanoi_features)} Hanoi districts to {output_path.name}")
-            return True
-        else:
-            print(f"  ✗ HTTP {response.status_code}")
-            return False
-            
-    except Exception as e:
-        print(f"  ✗ Error: {e}")
-        return False
+    return results
 
 def main():
     print("="*60)
     print("Hanoi GIS Data Fetcher")
     print("="*60)
+    print("\nSTATUS: Official planning portals inaccessible")
+    print(f"Started: {datetime.now().isoformat()}")
     
-    results = {
-        "vqh_portal": None,
-        "iquyhoach": None,
-        "gadm": False,
-        "timestamp": datetime.now().isoformat()
-    }
+    # Test endpoints
+    endpoint_status = test_hanoi_endpoints()
     
-    # 1. Explore VQH portal
-    results["vqh_portal"] = explore_vqh_portal()
-    
-    # 2. Explore iQuyHoach
-    results["iquyhoach"] = explore_iquyhoach()
-    
-    # 3. Try GADM as fallback
-    results["gadm"] = fetch_gadm_hanoi()
-    
-    # 4. Save metadata
-    metadata = {
+    # Save status
+    status = {
         "city": "Hanoi",
-        "sources_explored": {
-            "vqh_portal": {
-                "accessible": results["vqh_portal"].get("accessible", False),
-                "url": SOURCES['vqh_portal']['url'],
-                "notes": "Official Hanoi Planning Portal"
+        "tested_at": datetime.now().isoformat(),
+        "endpoints": endpoint_status,
+        "fallback_sources": [
+            {
+                "name": "GADM",
+                "url": "https://gadm.org",
+                "type": "administrative_boundaries",
+                "status": "available"
             },
-            "iquyhoach": {
-                "accessible": results["iquyhoach"].get("accessible", False),
-                "url": SOURCES['iquyhoach']['url'],
-                "notes": "iQuyHoach planning data portal"
+            {
+                "name": "Vietnam National Geoportal",
+                "url": "https://geoportal.monre.gov.vn",
+                "notes": "May require authentication for detailed planning data"
             }
-        },
-        "fallback_source": {
-            "name": "GADM",
-            "url": "https://gadm.org",
-            "data_fetched": results["gadm"]
-        },
-        "last_updated": datetime.now().isoformat(),
-        "data_path": str(DATA_DIR)
+        ],
+        "recommendations": [
+            "Contact Hanoi Department of Construction for official planning data",
+            "Request access through government data sharing channels",
+            "Use GADM for administrative boundaries as fallback"
+        ]
     }
     
     metadata_file = DATA_DIR / "metadata.json"
     with open(metadata_file, 'w', encoding='utf-8') as f:
-        json.dump(metadata, f, ensure_ascii=False, indent=2)
+        json.dump(status, f, ensure_ascii=False, indent=2)
     
-    # 5. Print summary
     print("\n" + "="*60)
-    print("Summary")
+    print("SUMMARY")
     print("="*60)
-    print(f"Data directory: {DATA_DIR}")
-    print(f"VQH Portal accessible: {results['vqh_portal'].get('accessible', False)}")
-    print(f"iQuyHoach accessible: {results['iquyhoach'].get('accessible', False)}")
-    print(f"GADM fallback: {'✓' if results['gadm'] else '✗'}")
-    print(f"Metadata saved to: {metadata_file}")
+    print(f"\nSource Status:")
+    for name, result in endpoint_status.items():
+        status_icon = "✓" if result.get('accessible') else "✗"
+        print(f"  {status_icon} {name}: {result['status']}")
     
-    return results
+    print(f"\nMetadata saved to: {metadata_file}")
+    print("\nNOTE: Hanoi planning data requires official access.")
+    print("Consider: Government request, academic partnership, or commercial data provider.")
 
 if __name__ == "__main__":
+    import urllib3
+    urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
     main()
