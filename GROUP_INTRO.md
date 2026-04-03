@@ -27,7 +27,7 @@ Oculus — Main Orchestrator
 │   └── Vietnamese land law, contracts, disputes
 ├── Mr. Robot 💻 — Coding Specialist
 │   └── Code generation, debugging, refactoring
-├── Linh 🔍 — Reviewer
+├── Searlock 🔍 — Reviewer
 │   └── Quality assurance, edge cases
 └── NOVA 📊 — Financial Analyst
     └── Deal analysis, IRR/ROI modeling
@@ -49,7 +49,7 @@ Oculus — Main Orchestrator
 | Pháp lý Việt Nam (đất đai, hợp đồng, tranh chấp) | Saul |
 | Code (viết, sửa, debug, refactor) | Mr. Robot |
 | Phân tích deal, tài chính | NOVA |
-| Check quality trước deliver | Linh |
+| Check quality trước deliver | Searlock |
 | Điều phối, routing, tổng hợp | Oculus |
 
 ---

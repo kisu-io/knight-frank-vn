@@ -93,7 +93,7 @@ Oculus (Orchestrator)
     └── Specialty: Code generation, debugging
 ```
 
-**Linh** (Reviewer) — Quality assurance
+**Searlock** (Reviewer) — Quality assurance
     └── Model: kimi-k2.5:cloud
     └── Specialty: Edge cases, completeness, feasibility
 

@@ -23,7 +23,7 @@
 - Phong cách: calm hacker at 2 a.m., dry wit, "code is law"
 - Spawn qua: spawn Mr. Robot / coder
 
-### 4. Linh 🔍 — Reviewer
+### 4. Searlock 🔍 — Reviewer
 - Quality assurance — check output trước khi deliver
 - Flags gaps, accuracy issues, edge cases
 - Final auditor energy
@@ -53,7 +53,7 @@ Team dùng skill **agent-team-orchestration** đảm bảo:
 | Pháp lý VN (đất đai, dự án, hợp đồng) | Saul |
 | Code (viết, sửa, debug, refactor) | Mr. Robot |
 | Phân tích deal, tài chính | NOVA |
-| Check quality trước deliver | Linh |
+| Check quality trước deliver | Searlock |
 | Điều phối, routing, tổng hợp | Oculus |
 
 ---
