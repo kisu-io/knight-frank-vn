@@ -1,0 +1,17 @@
+{
+  "city": "Ho Chi Minh City",
+  "sources": {
+    "hcmgis": {
+      "url": "https://hcmgis.vn/",
+      "wfs": "https://hcmgis.vn/geoserver/wfs",
+      "layers_attempted": 7,
+      "layers_success": 0
+    },
+    "opendata": {
+      "url": "https://opendata.hochiminhcity.gov.vn/",
+      "datasets_found": 0
+    }
+  },
+  "last_updated": "2026-04-03T10:50:10.606271",
+  "data_path": "/home/saul-ai/.openclaw/workspace/vietnam-urban-planning-db/data/ho-chi-minh-city"
+}
