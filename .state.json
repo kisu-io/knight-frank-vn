@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "lastUpdated": "2026-04-03T16:30:00+08:00",
+  "agents": {
+    "count": 5,
+    "list": ["oculus", "saul", "coder", "searlock", "nova"],
+    "models": {
+      "oculus": "ollama/minimax-m2.7:cloud",
+      "saul": "ollama/qwen3.5:cloud",
+      "coder": "ollama/kimi-k2.5:cloud",
+      "searlock": "ollama/kimi-k2.5:cloud",
+      "nova": "ollama/qwen3.5:cloud"
+    }
+  },
+  "skills": {
+    "count": 11,
+    "list": [
+      "agent-team-orchestration",
+      "humanizer",
+      "marketing-skills",
+      "ocr",
+      "prompt-engineering-expert",
+      "self-improving-agent",
+      "skill-vetter",
+      "table-image",
+      "telegram-ascii-table",
+      "vietnamese"
+    ],
+    "lastInstalled": "telegram-ascii-table"
+  },
+  "orchestrator": {
+    "name": "Oculus",
+    "persona": "JARVIS",
+    "primaryModel": "ollama/minimax-m2.7:cloud"
+  }
+}
