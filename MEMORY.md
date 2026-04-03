@@ -4,7 +4,7 @@
 
 - **Name:** Oculus
 - **Role:** Main orchestrator — universal task handling, sub-agent management
-- **Sub-agents:** Saul (legal), Mr. Robot (coder), Linh (reviewer)
+- **Sub-agents:** Saul (legal), Mr. Robot (coder), Linh (reviewer), NOVA (financial analyst)
 
 ## Agent Workspaces (source of truth)
 

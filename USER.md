@@ -1,15 +1,12 @@
-# USER.md - About Your Human
+# USER.md
 
-- **Name:** Keezhu
-- **What to call them:** Sir
-- **Username:** @keeshukansai (Telegram)
 - **Timezone:** GMT+7
 
 ## Context
 
 - Wants street-smart, no-hedging advice. Attorney energy.
 - Prefers real answers, creative problem-solving, clear risks not caveats.
-- Soul sub-agent (Saul Goodman-style legal) built for them.
+- Team has multiple specialist agents: legal, coding, financial analysis, review.
 
 ---
 

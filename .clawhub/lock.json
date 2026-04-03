@@ -28,6 +28,10 @@
     "sw-agent-team-orch": {
       "version": "1.0.0",
       "installedAt": 1775196121456
+    },
+    "self-improving-agent": {
+      "version": "3.0.12",
+      "installedAt": 1775197742589
     }
   }
 }
