@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Crisis Briefing — TR Permit Situation</title>
+    <style>
+        :root {
+            --bg: #0f0f11;
+            --card: #1a1a1f;
+            --text: #e4e4e7;
+            --muted: #a1a1aa;
+            --border: #27272a;
+            --accent: #f59e0b;
+            --danger: #ef4444;
+            --success: #10b981;
+            --primary: #3b82f6;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header {
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .classification {
+            display: inline-block;
+            background: var(--danger);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .meta {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+        h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 1.25rem 0 0.75rem;
+        }
+        p { margin-bottom: 1rem; }
+        ul, ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.5rem; }
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .split-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1rem;
+        }
+        .split-card.employee { border-left: 3px solid var(--danger); }
+        .split-card.hr { border-left: 3px solid var(--primary); }
+        .percentage {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .employee .percentage { color: var(--danger); }
+        .hr .percentage { color: var(--primary); }
+        blockquote {
+            background: var(--card);
+            border-left: 3px solid var(--accent);
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+            font-style: italic;
+            color: var(--muted);
+        }
+        .email-template {
+            background: #111827;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.25rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+        }
+        .email-template strong { color: var(--accent); }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+        .strategy-box {
+            background: linear-gradient(135deg, var(--card) 0%, #1f1f25 100%);
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .strategy-box p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 0;
+        }
+        .end-state {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .end-state-card {
+            background: var(--card);
+            border-radius: 6px;
+            padding: 1rem;
+        }
+        .end-state-card h4 {
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+        .end-state-card.employee h4 { color: var(--danger); }
+        .end-state-card.hr h4 { color: var(--success); }
+        .footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .split, .end-state { grid-template-columns: 1fr; }
+            body { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <span class="classification">Internal Use Only</span>
+        <h1>HR Crisis Briefing</h1>
+        <p class="meta">TR Permit Situation — Action Plan &amp; Strategic Response</p>
+        <p class="meta">Date: 2026-04-07</p>
+    </div>
+
+    <div class="card">
+        <h2>Situation Summary</h2>
+        <p>Employee (Colin) has Temporary Resident permit expiring in <strong>5 days</strong>. HR filed renewal late. Both parties share responsibility. This briefing covers immediate resolution and long-term policy changes.</p>
+    </div>
+
+    <div class="card">
+        <h2>Two-Sided Analysis</h2>
+        <div class="split">
+            <div class="split-card employee">
+                <span class="percentage">~40%</span>
+                <strong>Employee's Share</strong>
+                <ul>
+                    <li>90 days is legal standard. Gave 5 days.</li>
+                    <li>Personal legal obligation to track own status.</li>
+                    <li>Document submission is applicant's responsibility.</li>
+                </ul>
+            </div>
+            <div class="split-card hr">
+                <span class="percentage">~60%</span>
+                <strong>HR's Share</strong>
+                <ul>
+                    <li>No tracking system for critical permits.</li>
+                    <li>No audit function for employee legal status.</li>
+                    <li>Submitted 5 days before expiry — governance failure.</li>
+                </ul>
+            </div>
+        </div>
+        <p style="margin-top: 1rem; color: var(--muted);"><strong>Key insight:</strong> Employee suffers most consequences (deportation, blacklisting) despite both parties failing. Power imbalance requires HR to fix the problem regardless of shared fault.</p>
+    </div>
+
+    <div class="card">
+        <h2>PART 1 — Resolve the Crisis (24–48 Hours)</h2>
+        
+        <h3>Hour 0–4: Acquire Full Picture</h3>
+        <ol>
+            <li>Pull original TR application filing date — confirm when HR received docs vs. when submitted.</li>
+            <li>Call immigration authority — ask about expedited processing, cost, timeline. Get in writing.</li>
+            <li>Check if employee qualifies for automatic extension (30–90 days upon filing).</li>
+            <li>Identify authorized bank signatory — this is leverage and backup.</li>
+        </ol>
+
+        <h3>Hour 4–8: The Fix</h3>
+        <ul>
+            <li><strong>File TODAY.</strong> Filing stops the clock. Don't wait for employee cooperation.</li>
+            <li>Escalate to CHRO/C-suite: <em>"We've identified a timing issue. We've already initiated the fix. Flagging proactively."</em></li>
+            <li>Bank signatory contingency: Identify backup signatory NOW. Prepare backup letter. Don't tell employee yet.</li>
+        </ul>
+
+        <h3>Hour 8–24: Communication</h3>
+        <p>Do NOT reply to blame-email until filing confirmed.</p>
+        <blockquote>
+            We've received your email. The TR renewal application has been submitted today under expedited processing. You'll receive confirmation within [X] business days.<br><br>
+            We recognize this is a stressful situation and we're handling it.<br><br>
+            Once we have approval, we'll schedule a brief meeting to discuss process improvements. Attendance is required.
+        </blockquote>
+
+        <h3>If Fast-Track Fails</h3>
+        <ol>
+            <li>Activate 90-day extension rule if applicable</li>
+            <li>Engage immigration lawyer TODAY</li>
+            <li>Explore parallel work authorization while renewal pending</li>
+            <li>Last resort: emergency travel document (exit/re-enter triggers emergency visa)</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <h2>PART 2 — Manage Relationship &amp; Gain Upper Hand</h2>
+
+        <h3>The Response Email (Send 24–36 hours after filing)</h3>
+        <div class="email-template">
+            <strong>Subject:</strong> RE: TR Renewal — Status Update<br><br>
+            Thank you for your detailed email and for keeping this on our radar. The renewal has been submitted and we're monitoring it closely.<br><br>
+            <strong>A few things we need to address:</strong><br><br>
+            1. Going forward, please treat TR renewals as a 90-day advance notice requirement. We'll send a calendar reminder 90 days before your next renewal cycle. It's your responsibility to ensure we've received your complete submission 60 days before expiry.<br><br>
+            2. Starting next quarter, all renewal confirmations will require a sign-off from your direct manager confirming completeness of submitted documents.<br><br>
+            3. We'll schedule a 30-minute review meeting for next week to walk through the updated compliance process. Attendance is required.<br><br>
+            We're glad we caught this in time. These steps will ensure neither of us is in this position again.
+        </div>
+
+        <h3>What This Does</h3>
+        <ul>
+            <li>Doesn't admit HR was late</li>
+            <li>Creates new compliance obligation for employee</li>
+            <li>Makes meeting employee's obligation, not HR's</li>
+            <li>Reframes narrative: HR is authority implementing improvements</li>
+        </ul>
+
+        <h3>The Document — Employee Signature Required</h3>
+        <p>Employee signs document stating:</p>
+        <ul>
+            <li>Informed of 90-day advance notice policy</li>
+            <li>Understands obligation to submit complete docs 60 days before expiry</li>
+            <li>Acknowledges failure to comply voids claim that HR is responsible for delays</li>
+        </ul>
+        <p>Frame as <em>"clarity and protection for everyone."</em> If this recurs, HR is insulated.</p>
+    </div>
+
+    <div class="card">
+        <h2>Policy Changes (Immediate)</h2>
+        <ol>
+            <li><strong>90-day notice policy</strong> for ALL employees with permits</li>
+            <li><strong>Internal HR deadline:</strong> 30 days before expiry (employees submit 60 days before — HR has 30-day buffer)</li>
+            <li><strong>Manager sign-off</strong> required for all renewal confirmations</li>
+            <li><strong>Monthly permit audit</strong> — track all employee legal statuses</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <h2>Stakeholder Communication</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Stakeholder</th>
+                    <th>When</th>
+                    <th>Message</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>CHRO / C-suite</td>
+                    <td>Within 4h of filing</td>
+                    <td>"We identified a timing issue. We've filed. We've implemented stronger compliance. Proactive update."</td>
+                </tr>
+                <tr>
+                    <td>Legal / Compliance</td>
+                    <td>Same time</td>
+                    <td>Alert to issue being resolved. Creates record.</td>
+                </tr>
+                <tr>
+                    <td>Employee's manager</td>
+                    <td>After filing</td>
+                    <td>"Handling it, keeping you in the loop." Don't report blame.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 style="margin-top: 1.5rem;">Framing for All</h3>
+        <blockquote>
+            "We identified a timing issue. We filed immediately. We've implemented stronger compliance. We're monitoring closely."
+        </blockquote>
+        <p>Notice what's absent: <em>"blame," "error," "failure."</em> HR is the actor, not the culprit.</p>
+    </div>
+
+    <div class="card">
+        <h2>End-State Power Dynamic</h2>
+        <div class="end-state">
+            <div class="end-state-card employee">
+                <h4>Employee Leaves...</h4>
+                <ul>
+                    <li>Owing HR for fixing the problem</li>
+                    <li>Bound by new obligations HR created</li>
+                    <li>Aware blame-email is on record</li>
+                    <li>Without standing if this recurs</li>
+                </ul>
+            </div>
+            <div class="end-state-card hr">
+                <h4>HR Leaves...</h4>
+                <ul>
+                    <li>As authority that identified, fixed, improved</li>
+                    <li>With new policy protecting from exposure</li>
+                    <li>With leadership appreciation</li>
+                    <li>With employee implicitly admitting they tracked expiry</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="strategy-box">
+        <p>HR moves first, moves fast, solves the problem publicly, then writes the new rules of the game before the employee can rewrite them.</p>
+    </div>
+
+    <div class="footer">
+        <p>End Briefing — Generated by Wendy (Corporate Psychologist)</p>
+        <p>Source: <a href="https://github.com/kisu-io/oculus-workspace/blob/main/docs/hr-crisis-briefing.md" style="color: var(--primary);">GitHub Repository</a></p>
+    </div>
+</body>
+</html>
