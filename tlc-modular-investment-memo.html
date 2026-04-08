@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TLC Modular Group | Investment Memorandum</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 60px;
+        }
+        
+        /* Header Section */
+        .header {
+            border-bottom: 3px solid #c9a227;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .logo-section h1 {
+            font-size: 42px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        
+        .logo-section .subtitle {
+            font-size: 14px;
+            color: #c9a227;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+        
+        .confidential-badge {
+            background: #c9a227;
+            color: #1a1a2e;
+            padding: 8px 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .header-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .project-title {
+            font-size: 28px;
+            font-weight: 300;
+            color: #fff;
+        }
+        
+        .project-title span {
+            color: #c9a227;
+            font-weight: 600;
+        }
+        
+        .date {
+            font-size: 14px;
+            color: #888;
+            letter-spacing: 1px;
+        }
+        
+        /* Table of Contents */
+        .toc {
+            background: #16213e;
+            padding: 30px 40px;
+            margin-bottom: 40px;
+            border-left: 4px solid #c9a227;
+        }
+        
+        .toc h2 {
+            font-size: 12px;
+            color: #c9a227;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px 60px;
+        }
+        
+        .toc-item {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            color: #ccc;
+        }
+        
+        .toc-item .number {
+            color: #c9a227;
+            font-weight: 600;
+            margin-right: 10px;
+            min-width: 25px;
+        }
+        
+        /* Main Content */
+        .content-section {
+            margin-bottom: 50px;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2a2a4a;
+        }
+        
+        .section-number {
+            background: #c9a227;
+            color: #1a1a2e;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            margin-right: 15px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 400;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+        
+        .section-subtitle {
+            font-size: 13px;
+            color: #888;
+            margin-left: 55px;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .section-body {
+            padding-left: 55px;
+        }
+        
+        .section-body p {
+            font-size: 14px;
+            color: #ccc;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        .section-body ul {
+            font-size: 14px;
+            color: #ccc;
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .section-body li {
+            margin-bottom: 8px;
+        }
+        
+        /* Team Grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .team-card {
+            background: #16213e;
+            padding: 25px;
+            border-top: 3px solid #c9a227;
+        }
+        
+        .team-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        
+        .team-card .role {
+            font-size: 11px;
+            color: #c9a227;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .team-card p {
+            font-size: 12px;
+            color: #999;
+            line-height: 1.6;
+        }
+        
+        /* Stats Box */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-box {
+            background: #16213e;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 3px solid #c9a227;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 300;
+            color: #c9a227;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Letter Section */
+        .letter-section {
+            background: #16213e;
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .letter-section::before {
+            content: '"';
+            font-size: 120px;
+            color: #c9a227;
+            opacity: 0.2;
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-family: Georgia, serif;
+        }
+        
+        .letter-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .letter-content p {
+            font-size: 15px;
+            color: #ddd;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        
+        .signature {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #2a2a4a;
+        }
+        
+        .signature-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        
+        .signature-title {
+            font-size: 13px;
+            color: #c9a227;
+        }
+        
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+        
+        th {
+            background: #16213e;
+            color: #c9a227;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #2a2a4a;
+            color: #ccc;
+        }
+        
+        tr:hover td {
+            background: #1f2a4a;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid #2a2a4a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-left {
+            font-size: 11px;
+            color: #666;
+        }
+        
+        .footer-right {
+            font-size: 11px;
+            color: #c9a227;
+            letter-spacing: 1px;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                background: #fff;
+                color: #000;
+            }
+            .container {
+                padding: 20px;
+            }
+            .header, .toc, .team-card, .stat-box, .letter-section {
+                background: #f5f5f5;
+                border-color: #c9a227;
+            }
+            .section-body p, .team-card p, .letter-content p, td {
+                color: #333;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-top">
+                <div class="logo-section">
+                    <h1>TLC MODULAR GROUP</h1>
+                    <div class="subtitle">Investment Opportunity</div>
+                </div>
+                <div class="confidential-badge">Private & Confidential</div>
+            </div>
+            <div class="header-bottom">
+                <div class="project-title">INVESTMENT <span>MEMORANDUM</span></div>
+                <div class="date">April 2026</div>
+            </div>
+        </div>
+        
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h2>Contents</h2>
+            <div class="toc-grid">
+                <div class="toc-item"><span class="number">01</span> Executive Summary</div>
+                <div class="toc-item"><span class="number">02</span> Company Overview</div>
+                <div class="toc-item"><span class="number">03</span> Growth Strategy</div>
+                <div class="toc-item"><span class="number">04</span> Market Opportunity</div>
+                <div class="toc-item"><span class="number">05</span> Financial Projections</div>
+                <div class="toc-item"><span class="number">06</span> Valuation</div>
+                <div class="toc-item"><span class="number">07</span> Order Book & Pipeline</div>
+                <div class="toc-item"><span class="number">08</span> ESG Commitment</div>
+                <div class="toc-item"><span class="number">09</span> The Investment</div>
+                <div class="toc-item"><span class="number">10</span> Contact</div>
+            </div>
+        </div>
+        
+        <!-- Section 1: Executive Summary -->
+        <div class="content-section">
+            <div class="section-header">
+                <div class="section-number">01</div>
+                <div class="section-title">Executive Summary</div>
+            </div>
+            <div class="section-subtitle">A proven vertically-integrated manufacturing business ready to scale</div>
+            <div class="section-body">
+                <p>TLC Modular Group is an innovative, vertically-integrated business delivering best-in-class manufacturing and development solutions for the global modular construction industry. With 25 years of experience across 60+ projects in 7+ countries, TLC has established itself as a leader in high-quality, fully volumetric steel-framed modular construction.</p>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-value">$106M</div>
+                        <div class="stat-label">Enterprise Valuation</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">3,500+</div>
+                        <div class="stat-label">Modules/Year by 2028</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">29%</div>
+                        <div class="stat-label">Target Gross Margin</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">$290M+</div>
+                        <div class="stat-label">Order Pipeline</div>
+                    </div>
+                </div>
+                
+                <p><strong>Investment Highlights:</strong></p>
+                <ul>
+                    <li>Proven management team with track record in ANZ modular projects</li>
+                    <li>Secured order book with visibility through FY2026</li>
+                    <li>Strategic Vietnam manufacturing base with cost advantages (15-20% cheaper than traditional methods)</li>
+                    <li>Scalable platform targeting Australia, USA, and Asian markets</li>
+                    <li>Attractive DCF valuation of US$106M (excluding ~US$18M property portfolio)</li>
+                    <li>Path to profitability in FY2026 with 20%+ EBITDA margins at scale</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Section 2: Company Overview -->
+        <div class="content-section">
+            <div class="section-header">
+                <div class="section-number">02</div>
+                <div class="section-title">Company Overview</div>
+            </div>
+            <div class="section-subtitle">Strategically positioned for global delivery</div>
+            <div class="section-body">
+                <p><strong>Corporate Structure:</strong> TLC is headquartered in Singapore (corporate, tax jurisdiction) with operations based in Vietnam (manufacturing hub). This structure provides access to premium commercial jurisdiction while leveraging Vietnam's cost-effective manufacturing capabilities.</p>
+                
+                <p><strong>Manufacturing Capability:</strong></p>
+                <ul>
+                    <li>Existing factory capacity: ~1,200-1,400 modules per annum</li>
+                    <li>TF2 land owned by group — new factory to increase capacity 2x-fold (Q3/Q4 2026)</li>
+                    <li>~500 skilled factory staff (scalable as required)</li>
+                    <li>~100 design, engineering, corporate staff (avg tenure 7 years; 50+ with 10+ years tenure)</li>
+                </ul>
+                
+                <p><strong>Key Credentials:</strong></p>
+                <ul>
+                    <li>First-ever modular hotel in Christchurch, NZ (88-room Carnmore Hotel, 2019)</li>
+                    <li>183 apartments delivered for Northcote project, Auckland (affordable housing)</li>
+                    <li>600+ bathroom pods for Lendlease, Singapore</li>
+                    <li>Only approved 3D volumetric modular builder with successful multi-level project delivery in NZ</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Section 3: Growth Strategy -->
+        <div class="content-section">
+            <div class="section-header">
+                <div class="section-number">03</div>
+                <div class="section-title">Growth Strategy</div>
+            </div>
+            <div class="section-subtitle">Differentiated capabilities driving market share</div>
+            <div class="section-body">
+                <p>TLC's business is focused on growing market share through maintaining operational strategies and capabilities that differentiate from competitors:</p>
+                
+                <div class="team-grid">
+                    <div class="team-card">
+                        <h3>Prime Location</h3>
+                        <div class="role">Vietnam Manufacturing Hub</div>
+                        <p>Cost-effective manufacturing with access to Asian markets, materials, skilled labor at feasible cost, stable economy</p>
+                    </div>
+                    <div class="team-card">
+                        <h3>Fit for Purpose</h3>
+                        <div class="role">Rapid Response Capability</div>
+                        <p>Ready to respond to natural disasters, emergency housing, urgent re-building requirements</p>
+                    </div>
+                    <div class="team-card">
+                        <h3>Flexible Terms</h3>
+                        <div class="role">Commercial Flexibility</div>
+                        <p>Design services contracts, manufacturing supply only (ex-Factory or CIF delivered to site)</p>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 25px;"><strong>Strategic Phases:</strong></p>
+                <ul>
+                    <li><strong>2024-2027 (Consolidate & Deliver):</strong> Achieve 100% capacity (~1,000+ modules), complete TF3 enhancements, develop TF2 facility (mid-2026)</li>
+                    <li><strong>2028+ (BTR/Development):</strong> Partner with experienced developers on Build-to-Rent and development JVs to enhance margins</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Section 4: Market Opportunity -->
+        <div class="content-section">
+            <div class="section-header">
+                <div class="section-number">04</div>
+                <div class="section-title">Market Opportunity</div>
+            </div>
+            <div class="section-subtitle">Global megatrends driving modular adoption</div>
+            <div class="section-body">
+                <p><strong>Global Modular TAM:</strong> Modular construction expected to deliver ~$22B of annual cost efficiencies to the construction industry. McKinsey has identified industrialization of construction as the best solution to the affordable housing gap.</p>
+                
+                <p><strong>Housing Affordability Crisis:</strong></p>
+                <ul>
+                    <li>330 million households globally affected by affordable housing gap</li>
+                    <li>Expected to reach 1.6B people by 2025</li>
+                    <li>2/3 of gap concentrated in 100 largest global cities</li>
+                    <li>Australia, NZ, UK among least affordable housing markets globally</li>
+                </ul>
+                
+                <p><strong>Modular Penetration Opportunity:</strong></p>
+                <ul>
+                    <li>Scandinavia (Finland, Norway, Sweden): 45% offsite share</li>
+                    <li>Japan: 15% offsite share</li>
+                    <li>New Zealand: 11% | Australia: 5% | UK: 6% | US: 7%</li>
+                </ul>
+                
+                <p><strong>Cost Advantage:</strong> Vietnam manufacturing offers significant cost arbitrage vs. ANZ markets — materials and labor costs substantially lower, making offshore modular manufacturing attractive to developers and governments.</p>
+            </div>
+        </div>
+        
+        <!-- Section 5: Financial Projections -->
+        <div class="content-section">
+            <div class="section-header">
+                <div class="section-number">05</div>
+                <div class="section-title">Financial Projections</div>
+            </div>
+            <div class="section-subtitle">All figures in USD (excluding BTR and development JVs)</div>
+            <div class="section-body">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>FY2025F</th>
+                            <th>FY2026F</th>
+                            <th>FY2027F</th>
+                            <th>FY2028F</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Units in Factory</td>
+                            <td>574</td>
+                            <td>1,667</td>
+                            <td>2,880</td>
+                            <td>3,120</td>
+                        </tr>
+                        <tr>
+                            <td>Capacity Utilized</td>
+                            <td>42%</td>
+                            <td>93%</td>
+                            <td>100%</td>
+                            <td>100%</td>
+                        </tr>
+                        <tr>
+                            <td>Revenue ($M)</td>
+                            <td>$32.5</td>
+                            <td>$106.1</td>
+                            <td>$159.2</td>
+                            <td>$187.1</td>
+                        </tr>
+                        <tr>
+                            <td>Gross Margin ($M)</td>
+                            <td>$7.0</td>
+                            <td>$27.9</td>
+                            <td>$46.4</td>
+                            <td>$54.3</td>
+                        </tr>
+                        <tr>
+                            <td>Gross Margin %</td>
+                            <td>22%</td>
+                            <td>26%</td>
+                            <td>29%</td>
+                            <td>29%</td>
+                        </tr>
+                        <tr>
+                            <td>EBITDA ($M)</td>
+                            <td>($2.8)</td>
+                            <td>$15.4</td>
+                            <td>$32.3</td>
+                            <td>$39.3</td>
+                        </tr>
+                        <tr>
+                            <td>EBITDA Margin %</td>
+                            <td>-8%</td>
+                            <td>14%</td>
+                            <td>20%</td>
+                            <td>21%</td>
+                        </tr>
+                        <tr>
+                            <td>Net Profit After Tax ($M)</td>
+                            <td>($12.1)</td>
+                            <td>$6.4</td>
+                            <td>$20.5</td>
+                            <td>$26.4</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <p style="margin-top: 20px;"><strong>Key Assumptions:</strong></p>
+                <ul>
+                    <li>Phased capacity increase aligned with identified pipeline (pre-orders)</li>
+                    <li>TF2 facility comes online late 2026 (~60% capacity assumed in base case)</li>
+                    <li>Gradual ramp-up to exceed 3,500 modules p.a. by 2028</li>
+                    <li>Gross margins targeted at 29%, yielding ~20%+ EBITDA at capacity</li>
+                    <li>2-year pipeline visibility enables production planning around factory capacity</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Section 6: Valuation -->
+        <div class="content-section">
+            <div class="section-header">
+                <div class="section-number">06</div>
+                <div class="section-title">Valuation</div>
+            </div>
+            <div class="section-subtitle">Attractive entry point with significant upside</div>
+            <div class="section-body">
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-value">$106M</div>
+                        <div class="stat-label">DCF Valuation (OpCo)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">$18M</div>
+                        <div class="stat-label">Property Portfolio</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">$200M+</div>
+                        <div class="stat-label">With BTR/JV Upside</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">3.0x</div>
+                        <div class="stat-label">Stabilized EBITDA Multiple</div>
+                    </div>
+                </div>
+                
+                <p><strong>DCF Methodology:</strong></p>
+                <ul>
+                    <li>Discount rate: 22%</li>
+                    <li>Terminal year growth rate: 2%</li>
+                    <li>Order book visibility to end of 2026, then annualized repeat orders</li>
+                    <li>Low underlying stabilized EBITDA multiple at 3x</li>
+                </ul>
+                
+                <p><strong>Value Drivers:</strong></p>
+                <ul>
+                    <li>In-house IP and designs from 25+ years of experience in heavy steel fabrication</li>
+                    <li>15-20% cost advantage vs. traditional building methods</li>
+                    <li>Defined pipeline into affordable housing for Australia, UK, and US</li>
+                    <li>Property portfolio in Vietnam valued at ~US$18M</li>
+                    <li>Multiple liquidity event options: trade sale or listing</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Section 7: Order Book -->
+        <div class="content-section">
+            <div class="section-header">
+                <div class="section-number">07</div>
+                <div class="section-title">Order Book & Pipeline</div>
+            </div>
+            <div class="section-subtitle">Strong visibility with 26+ projects secured</div>
+            <div class="section-body">
+                <p><strong>Key Projects by FY:</strong></p>
+                
+                <p><strong>FY2025:</strong></p>
+                <ul>
+                    <li>The Ranges Housing: 582 modules ($32.6M revenue)</li>
+                    <li>Multiple Karratha projects (Ridley St, Nairn St, Gregory Ave)</li>
+                    <li>Black Nugget Hotel, NAAS Display Homes, Stonewater</li>
+                </ul>
+                
+                <p><strong>FY2026:</strong></p>
+                <ul>
+                    <li>Kings Caravan Karratha: 200 units ($11.8M)</li>
+                    <li>Continued Ranges Housing delivery</li>
+                    <li>Port Lincoln Workers Accommodation, Kalama Valley Golf Estates (87 luxury homes)</li>
+                </ul>
+                
+                <p><strong>FY2027:</strong></p>
+                <ul>
+                    <li>Casey Townhouses: 400 units ($23.7M)</li>
+                    <li>Salter Townhouses: 200 units ($11.9M)</li>
+                    <li>Stamoulos Townhouse 1 & 2: 600 units each ($35.7M each)</li>
+                    <li>Henderson Fabrication Accommodation: 365 modules ($21.6M)</li>
+                </ul>
+                
+                <p><strong>Total Pipeline:</strong> $290M+ across FY25-27 with module margins ranging from 13-34% depending on project type and complexity.</p>
+            </div>
+        </div>
+        
+        <!-- Section 8: ESG -->
+        <div class="content-section">
+            <div class="section-header">
+                <div class="section-number">08</div>
+                <div class="section-title">ESG Commitment</div>
+            </div>
+            <div class="section-subtitle">Driving sustainable outcomes across all operations</div>
+            <div class="section-body">
+                <div class="team-grid">
+                    <div class="team-card">
+                        <h3>Social</h3>
+                        <div class="role">People & Communities</div>
+                        <p>Improved OH&S (factory vs. site), affordable housing at scale, gender equity, workforce diversification in low-income areas</p>
+                    </div>
+                    <div class="team-card">
+                        <h3>Environmental</h3>
+                        <div class="role">Sustainability</div>
+                        <p>40% embodied carbon reduction, 20-30% further with decarbonized steel, reusable/relocatable buildings, responsible sourcing (SMETA audits)</p>
+                    </div>
+                    <div class="team-card">
+                        <h3>Governance</h3>
+                        <div class="role">Compliance & Ethics</div>
+                        <p>Consistent policies across entire workforce, SMETA/ISO supply chain audits, high legal & ethical standards in all jurisdictions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 9: Investment -->
+        <div class="content-section">
+            <div class="section-header">
+                <div class="section-number">09</div>
+                <div class="section-title">The Investment</div>
+            </div>
+            <div class="section-subtitle">Capital to accelerate growth and execute pipeline</div>
+            <div class="section-body">
+                <p><strong>Use of Funds:</strong></p>
+                <ul>
+                    <li>Repayment of existing debt facilities</li>
+                    <li>Working capital for expansion (TF2 factory completion on land currently owned by group)</li>
+                    <li>Gradual investment in JV and BTR initiatives (budgeted from 2028)</li>
+                </ul>
+                
+                <p><strong>Investment Structure:</strong></p>
+                <ul>
+                    <li>Co-investment or sale opportunity</li>
+                    <li>Management retention to ensure continued focus on pipeline execution</li>
+                    <li>Path to short-term dividends (profits from FY2026)</li>
+                </ul>
+                
+                <p><strong>Value Creation Levers:</strong></p>
+                <ul>
+                    <li>Ramp factory capacity to 3,500+ modules p.a. by 2028</li>
+                    <li>Execute secured order book with 2-year visibility</li>
+                    <li>Partner with experienced developers on BTR/JV initiatives from 2028</li>
+                    <li>Continue R&D investment and pipeline development for subsequent years</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Letter Section -->
+        <div class="letter-section">
+            <div class="letter-content">
+                <p>TLC Modular Group represents a unique opportunity to invest in a proven, vertically-integrated modular construction business at an inflection point. With 25 years of experience, a secured order book, and strategic manufacturing capabilities in Vietnam, TLC is positioned to capitalize on the global shift toward industrialized construction.</p>
+                <p>The combination of attractive valuation ($106M DCF + $18M property), strong management team, and clear path to 20%+ EBITDA margins makes this a compelling investment for partners seeking exposure to the affordable housing megatrend and construction innovation.</p>
+                <div class="signature">
+                    <div class="signature-name">Alistair Sawer</div>
+                    <div class="signature-title">Founder & 40% Shareholder</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-left">© 2026 TLC Modular Group. All rights reserved.</div>
+            <div class="footer-right">PRIVATE & CONFIDENTIAL</div>
+        </div>
+    </div>
+</body>
+</html>
